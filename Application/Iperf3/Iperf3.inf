@@ -1,0 +1,48 @@
+## @file
+#  UEFI iperf3-compatible client/server (single-stream TCP+UDP, v1).
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010006
+  BASE_NAME                      = Iperf3
+  FILE_GUID                      = 3d7c9a2e-5b1f-4c8a-9e3d-7a1b2c3d4e5f
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = ShellCEntryLib
+
+#
+#  VALID_ARCHITECTURES           = X64
+#
+
+[Sources]
+  Iperf3.c
+  Iperf3.h
+  Iperf3Client.c
+  Iperf3Server.c
+  Iperf3Proto.c
+  NetTcp4.c
+  NetUdp4.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ShellPkg/ShellPkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  ShellCEntryLib
+  UefiLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  PrintLib
+  DebugLib
+
+[Protocols]
+  gEfiTcp4ServiceBindingProtocolGuid   ## CONSUMES
+  gEfiTcp4ProtocolGuid                 ## CONSUMES
+  gEfiUdp4ServiceBindingProtocolGuid   ## CONSUMES
+  gEfiUdp4ProtocolGuid                 ## CONSUMES

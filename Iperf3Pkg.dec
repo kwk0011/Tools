@@ -1,0 +1,21 @@
+## @file
+#  Iperf3Pkg - UEFI port of an iperf3-compatible network throughput tester.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  DEC_SPECIFICATION = 0x00010005
+  PACKAGE_NAME       = Iperf3Pkg
+  PACKAGE_GUID       = 6a2e1c9a-3f0b-4e77-9c2e-9a2f7a2b7a10
+  PACKAGE_VERSION    = 0.1
+
+[Includes]
+
+[LibraryClasses]
+
+[Guids]
+
+[Protocols]
+
+[PcdsFixedAtBuild]
