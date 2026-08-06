@@ -529,7 +529,8 @@ SendUdpDataUntilTestEnd (
 STATIC
 EFI_STATUS
 ServeOneTest (
-  IN IPERF3_TCP_CONN  *Listener
+  IN IPERF3_TCP_CONN  *Listener,
+  IN UINT16           Port
   )
 {
   EFI_STATUS            Status;
@@ -620,7 +621,7 @@ ServeOneTest (
     // iperf_udp.c). No cookie involved on this path -- see
     // Iperf3RunClient()'s file header.
     //
-    Status = Iperf3UdpOpenUnconnected (Listener->NicHandle, IPERF3_DEFAULT_PORT, &UdpData);
+    Status = Iperf3UdpOpenUnconnected (Listener->NicHandle, Port, &UdpData);
     if (EFI_ERROR (Status)) {
       Print (L"iperf3: failed to open UDP data socket: %r\n", Status);
       goto Cleanup;
@@ -741,7 +742,9 @@ ServeOneTest (
     if (EndMs == 0) {
       Mbps10x = 0;
     } else {
-      Mbps10x = DivU64x64Remainder (MultU64x32 (BytesTransferred, 80000), EndMs, NULL);
+      // Mbps*10 = bytes*80 / (EndMs*1000); EndMs is milliseconds. See the
+      // matching computation and derivation in Iperf3Client.c.
+      Mbps10x = DivU64x64Remainder (MultU64x32 (BytesTransferred, 80), MultU64x32 (EndMs, 1000), NULL);
     }
 
     Print (
@@ -803,6 +806,6 @@ Iperf3RunServer (
   // there's no explicit ACCESS_DENIED-while-busy handling here).
   //
   while (TRUE) {
-    ServeOneTest (&Listener);
+    ServeOneTest (&Listener, Port);
   }
 }

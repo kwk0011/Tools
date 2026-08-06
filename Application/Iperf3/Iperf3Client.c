@@ -422,9 +422,10 @@ Iperf3RunClient (
     if (EndMs == 0) {
       Mbps10x = 0;
     } else {
-      // bits = BytesTransferred * 8; Mbps*10 = bits * 10 / (EndMs/1000) / 1e6
-      //      = BytesTransferred * 80000 / EndMs
-      Mbps10x = DivU64x64Remainder (MultU64x32 (BytesTransferred, 80000), EndMs, NULL);
+      // Mbps = bytes*8 / (sec * 1e6), and sec = EndMs/1000, so
+      //   Mbps    = bytes*8 / (EndMs * 1000)
+      //   Mbps*10 = bytes*80 / (EndMs * 1000)
+      Mbps10x = DivU64x64Remainder (MultU64x32 (BytesTransferred, 80), MultU64x32 (EndMs, 1000), NULL);
     }
 
     Print (
